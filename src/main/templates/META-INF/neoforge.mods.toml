@@ -53,6 +53,18 @@ description='''
     side="BOTH"
 
 [[dependencies.${mod_id}]]
+    modId="emi"
+    type="optional"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
+    modId="quark"
+    type="optional"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
     modId="heart_crystals"
     type="optional"
     ordering="AFTER"

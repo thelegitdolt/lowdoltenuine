@@ -8,16 +8,6 @@ import java.util.List;
 import java.util.Set;
 
 public class LowdoltenuineMixinPlugin implements IMixinConfigPlugin {
-    private static boolean quarkEmiLoaded() {
-        try {
-            Class.forName("org.violetmoon.quark.base.Quark");
-            Class.forName("dev.emi.emi.api.EmiApi");
-            return true;
-        } catch (ClassNotFoundException e) {
-            return false;
-        }
-    }
-
     private static String mixin(String name) {
         return "com.dolthhaven.lowdoltenuine.core.mixin." + name;
     }
@@ -54,4 +44,15 @@ public class LowdoltenuineMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public void postApply(String targetClassName, ClassNode targetClass, String mixinClassName, IMixinInfo mixinInfo) {}
+
+    private static boolean quarkEmiLoaded() {
+        try {
+            Class.forName("org.violetmoon.quark.base.Quark", false, ClassLoader.getSystemClassLoader());
+            Class.forName("dev.emi.emi.api.EmiApi", false, ClassLoader.getSystemClassLoader());
+            return true;
+        } catch (ClassNotFoundException e) {
+            return false;
+        }
+    }
+
 }

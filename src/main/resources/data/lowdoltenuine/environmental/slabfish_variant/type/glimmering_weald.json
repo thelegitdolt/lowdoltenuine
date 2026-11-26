@@ -1,6 +1,10 @@
 {
   "conditions": [
     {
+      "type": "environmental:mod_loaded",
+      "modid": "quark"
+    },
+    {
       "type": "environmental:event",
       "events": [
         "spawn",
