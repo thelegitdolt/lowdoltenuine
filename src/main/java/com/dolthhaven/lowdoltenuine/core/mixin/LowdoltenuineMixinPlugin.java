@@ -32,10 +32,10 @@ public class LowdoltenuineMixinPlugin implements IMixinConfigPlugin {
 
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
-        if (targetClassName.equals(mixin("emi.backpackscreenfillingfeature.EmiRecipeFillerMixin"))) {
+        if (mixinClassName.equals(mixin("emi.backpackscreenfillingfeature.EmiRecipeFillerMixin"))) {
             return quarkEmiLoaded();
         }
-        if (targetClassName.equals(mixin("emi.backpackscreenfillingfeature.FillRecipeC2SPacketMixin"))) {
+        if (mixinClassName.equals(mixin("emi.backpackscreenfillingfeature.FillRecipeC2SPacketMixin"))) {
             return quarkEmiLoaded();
         }
         return true;
