@@ -4,11 +4,13 @@ import com.bobmowzie.mowziesmobs.server.block.RakedSandBlock;
 import com.dolthhaven.lowdoltenuine.Lowdoltenuine;
 import com.dolthhaven.lowdoltenuine.core.registry.LDTNBlockFamilies;
 import com.dolthhaven.lowdoltenuine.utils.Consts;
+import com.dolthhaven.lowdoltenuine.utils.RegUtil;
 import com.teamabnormals.blueprint.core.data.client.BlueprintBlockStateProvider;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.BlockFamily;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.neoforged.neoforge.client.model.generators.ConfiguredModel;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
@@ -39,6 +41,21 @@ public class LDTNBlockStateModel extends BlueprintBlockStateProvider {
         rakedSand(ASHEN_RAKED_SAND, Consts.BB_ASHEN_SAND.loc());
         rakedSand(ARID_RAKED_SAND, Consts.ARID_SAND.loc());
         rakedSand(RED_ARID_RAKED_SAND, Consts.RED_ARID_SAND.loc());
+
+        path(ALPHACENE_PATH);
+    }
+
+    private static String name(DeferredBlock<? extends Block> block) {
+        return RegUtil.blockId(block.get()).getPath();
+    }
+
+    private void path(DeferredBlock<? extends Block> path) {
+        this.simpleBlock(path.get(),
+                models().withExistingParent(name(path), "block/dirt_path")
+                    .texture("top", blockTexture(path.get()).withSuffix("_top"))
+                    .texture("side", blockTexture(path.get()).withSuffix("_side"))
+        );
+        this.itemModels().simpleBlockItem(path.get());
     }
 
     private void rakedSand(DeferredBlock<? extends Block> sand, ResourceLocation nonRaked) {

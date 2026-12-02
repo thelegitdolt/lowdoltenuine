@@ -7,7 +7,6 @@ import com.dolthhaven.lowdoltenuine.utils.RegUtil;
 import com.teamabnormals.blueprint.core.util.item.CreativeModeTabContentsPopulator;
 import com.teamabnormals.blueprint.core.util.registry.BlockSubRegistryHelper;
 import com.teamabnormals.blueprint.core.util.registry.ItemSubRegistryHelper;
-import com.teamabnormals.caverns_and_chasms.common.item.GoldenBucketItem;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.ItemLike;
@@ -16,7 +15,6 @@ import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
 
-import java.nio.charset.StandardCharsets;
 import java.util.function.Predicate;
 import java.util.function.Supplier;
 
@@ -55,6 +53,9 @@ public class LDTNItems {
                     .addItemsAfter(ofID(Consts.CREATE_ZINC_BLOCK.loc(), Consts.CREATE.id()), ZINC_BRICKS, ZINC_BRICK_STAIRS, ZINC_BRICK_SLAB, ZINC_BRICK_WALL, CHISELED_ZINC_BRICKS)
                 .predicate(LDTNItems::spawnPredicate)
                     .addItemsAfter(ofID(Consts.SPAWN_DATES.loc(), Consts.SPAWN.id()), DATE_CRATE)
+                .predicate(LDTNItems::speciesPredicate)
+                    .addItemsAfter(ofID(Consts.ALPHACENE_GRASS.loc()), ALPHACENE_PATH)
+
                 .predicate(LDTNItems::mowziesPredicate)
                         .addItemsAfter(ofID(Consts.RED_RAKED_SAND.loc(), Consts.ATMOSPHERIC.id()),
                                 ARID_RAKED_SAND, RED_ARID_RAKED_SAND);
@@ -74,11 +75,11 @@ public class LDTNItems {
     }
 
     public static boolean createPredicate(BuildCreativeModeTabContentsEvent event) {
-        return event.getTabKey().location().equals(Consts.CREATE_BUILDING_TAB);
+        return event.getTabKey().location().equals(Consts.CREATE_BUILDING_TAB.loc());
     }
 
     public static boolean mowziesPredicate(BuildCreativeModeTabContentsEvent event) {
-        return event.getTabKey().location().equals(Consts.MOWZIES_MOBS_TAB);
+        return event.getTabKey().location().equals(Consts.MOWZIES_MOBS_TAB.loc());
     }
 
     public static Predicate<ItemStack> ofMod(ItemLike itemLike, Consts.ModId id) {
@@ -86,7 +87,11 @@ public class LDTNItems {
     }
 
     public static boolean spawnPredicate(BuildCreativeModeTabContentsEvent event) {
-        return event.getTabKey().location().equals(Consts.SPAWN_ITEM_TAB);
+        return event.getTabKey().location().equals(Consts.SPAWN_ITEM_TAB.loc());
+    }
+
+    public static boolean speciesPredicate(BuildCreativeModeTabContentsEvent event) {
+        return event.getTabKey().location().equals(Consts.SPECIES_ITEM_TAB.loc());
     }
 
     public static Predicate<ItemStack> ofID(ResourceLocation location, String... modids) {

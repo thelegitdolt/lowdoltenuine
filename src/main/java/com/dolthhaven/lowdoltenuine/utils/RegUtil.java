@@ -3,6 +3,7 @@ package com.dolthhaven.lowdoltenuine.utils;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
@@ -50,6 +51,10 @@ public class RegUtil {
 
     public static Block block(String namespace, String path) {
         return block(ResourceLocation.fromNamespaceAndPath(namespace, path));
+    }
+
+    public static SoundEvent sound(ResourceLocation location) {
+        return BuiltInRegistries.SOUND_EVENT.get(location);
     }
 
     public static ResourceLocation entityId(EntityType<?> entityType) {

@@ -81,6 +81,7 @@ public class LDTNLootTables extends LootTableProvider{
         protected void generate() {
             this.dropSelf(DATE_CRATE.get());
             this.dropSelf(BAMBOO_BUNDLE.get());
+            this.dropOther(ALPHACENE_PATH.get(), Blocks.DIRT);
             this.dropSelf(HEART_CRYSTAL_LAMP.get());
             this.add(RegUtil.block(Lowdoltenuine.rl("heart_geode")), lootTable().withPool(
                     lootPool().add(alternatives(lootTableItem(HEART_GEODE.get())

@@ -89,6 +89,11 @@ public class Consts {
     public static final ModResource RAKED_SAND = MOWZIES_MOBS.resource("raked_sand");
     public static final ModResource RED_RAKED_SAND = MOWZIES_MOBS.resource("red_raked_sand");
 
+    // species
+    public static final ModResource ALPHACENE_GRASS = SPECIES.resource("alphacene_grass_block");
+    public static final ModResource SPECIES_ITEM_TAB = SPECIES.resource("species");
+
+
     public static final ModResource SPAWN_ITEM_TAB = SPAWN.resource("item_group");
     public static final ModResource ARID_SAND = ATMOSPHERIC.registrableResource("arid_sand");
     public static final ModResource RED_ARID_SAND = ATMOSPHERIC.registrableResource("red_arid_sand");

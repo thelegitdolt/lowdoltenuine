@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "Debug",
+    "ShovelItemMixin",
     "cavernschasms.EquipableMixin",
     "cavernschasms.PackingContainerMixin",
     "cavernschasms.RewindCCEventsMixin",
@@ -24,6 +25,9 @@
     "quark.CopperPipeBlockMixin",
     "quark.MakePipesLookGoodMixin",
     "quark.WoodPostBlockMixin",
+    "species.CombustionEffectMixin",
+    "species.CrankbowItemMixin",
+    "species.HopelightBlockMixin",
     "woodworks.RecipeManagerMixin"
   ],
   "client": [

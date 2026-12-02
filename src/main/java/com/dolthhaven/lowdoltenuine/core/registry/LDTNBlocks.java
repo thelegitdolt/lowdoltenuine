@@ -6,6 +6,7 @@ import com.dolthhaven.lowdoltenuine.integration.MowziesIntegration;
 import com.dolthhaven.lowdoltenuine.integration.QuarkIntegration;
 import com.dolthhaven.lowdoltenuine.utils.Consts;
 import com.dolthhaven.lowdoltenuine.utils.RegUtil;
+import com.ninni.species.registry.SpeciesBlocks;
 import com.teamabnormals.blueprint.common.block.BlueprintDirectionalBlock;
 import com.teamabnormals.blueprint.core.util.PropertyUtil;
 import com.teamabnormals.blueprint.core.util.registry.BlockSubRegistryHelper;
@@ -33,6 +34,8 @@ public class LDTNBlocks {
     public static final DeferredBlock<Block> BAMBOO_BUNDLE = BLOCKS.createBlock("bamboo_bundle", () -> new RotatedPillarBlock(BlockBehaviour.Properties.ofFullCopy(Blocks.STRIPPED_BAMBOO_BLOCK)));
 
 
+    public static final DeferredBlock<Block> ALPHACENE_PATH = BLOCKS.createBlock("alphacene_path", () ->
+            new DirtPathBlock(LDTNBlockProps.ALPHACENE_PATH));
 
     public static final DeferredBlock<Block> ZINC_BRICKS = BLOCKS.createBlock("zinc_bricks", () -> new Block(ZINC_PLATED_BRICKS));
     public static final DeferredBlock<Block> ZINC_BRICK_STAIRS = BLOCKS.createBlock("zinc_brick_stairs", () -> new StairBlock(ZINC_BRICKS.get().defaultBlockState(), ZINC_PLATED_BRICKS));
@@ -107,5 +110,7 @@ public class LDTNBlocks {
 
         public static final BlockBehaviour.Properties ZINC_PLATED_BRICKS = BlockBehaviour.Properties.of().mapColor(GLOW_LICHEN)
                 .strength(3.0f, 6.0f).sound(SoundType.METAL).requiresCorrectToolForDrops().instrument(NoteBlockInstrument.BASEDRUM);
+        public static final BlockBehaviour.Properties ALPHACENE_PATH = BlockBehaviour.Properties.ofFullCopy(RegUtil.blockOrSlop(Consts.ALPHACENE_GRASS.loc()))
+                .isViewBlocking(PropertyUtil::always).isSuffocating(PropertyUtil::always);
     }
 }

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/dirt_path",
+  "textures": {
+    "side": "lowdoltenuine:block/alphacene_path_side",
+    "top": "lowdoltenuine:block/alphacene_path_top"
+  }
+}

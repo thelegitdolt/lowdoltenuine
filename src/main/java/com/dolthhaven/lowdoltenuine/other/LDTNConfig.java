@@ -1,6 +1,5 @@
 package com.dolthhaven.lowdoltenuine.other;
 
-import com.teamabnormals.blueprint.core.annotations.ConfigKey;
 import net.neoforged.neoforge.common.ModConfigSpec;
 import org.apache.commons.lang3.tuple.Pair;
 
@@ -30,8 +29,8 @@ public class LDTNConfig {
 //        public final ModConfigSpec.ConfigValue<Boolean> doltChargedCreeperTweaks;
 //        public final ModConfigSpec.ConfigValue<Boolean> sporeRocketSummonSporeCloud;
 //        public final ModConfigSpec.ConfigValue<Integer> sporeCloudChance;
-//        public final ModConfigSpec.ConfigValue<Boolean> shouldCombustionGriefBlocks;
-//        public final ModConfigSpec.ConfigValue<Boolean> frogMistLikeHopeLights;
+        public final ModConfigSpec.ConfigValue<Boolean> removeCombustionBlockGrief;
+        public final ModConfigSpec.ConfigValue<Boolean> frogMistLikeHopeLights;
 
 
 
@@ -90,18 +89,18 @@ public class LDTNConfig {
             builder.pop();
             builder.pop();
 
-//            builder.push("John Species");
-//
-//            builder.push("hopelight");
-//            frogMistLikeHopeLights = builder.comment("If species hopelights should act like JNE frogmists (only interactable when holding another hopelight or a pickaxe)").define("Frogmist Hopelights", true);
-//            builder.pop();
-//
-//            builder.push("Combustion Effect");
-//            shouldCombustionGriefBlocks = builder.comment("If explosions caused by mobs that die with the Species Combustion effect should not any blocks")
-//                    .define("Less combusty combustion", false);
-//            builder.pop();
-//
-//            builder.pop();
+            builder.push("John Species");
+
+            builder.push("hopelight");
+            frogMistLikeHopeLights = builder.comment("If species hopelights should act like JNE frogmists (only interactable when holding another hopelight or a pickaxe)").define("Frogmist Hopelights", true);
+            builder.pop();
+
+            builder.push("Combustion Effect");
+            removeCombustionBlockGrief = builder.comment("If explosions caused by mobs that die with the Species Combustion effect should not any blocks")
+                    .define("Less combusty combustion", false);
+            builder.pop();
+
+            builder.pop();
         }
     }
 

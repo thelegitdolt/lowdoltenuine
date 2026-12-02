@@ -71,6 +71,13 @@ description='''
     side="BOTH"
 
 [[dependencies.${mod_id}]]
+    modId="species"
+    type="optional"
+    ordering="AFTER"
+    side="BOTH"
+
+
+[[dependencies.${mod_id}]]
     modId="upgrade_aquatic"
     type="optional"
     ordering="AFTER"
