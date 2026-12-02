@@ -8,12 +8,16 @@ import com.teamabnormals.blueprint.core.util.item.CreativeModeTabContentsPopulat
 import com.teamabnormals.blueprint.core.util.registry.BlockSubRegistryHelper;
 import com.teamabnormals.blueprint.core.util.registry.ItemSubRegistryHelper;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.*;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.registries.DeferredItem;
+import vectorwing.farmersdelight.common.item.ConsumableItem;
 
 import java.util.function.Predicate;
 import java.util.function.Supplier;
@@ -28,6 +32,9 @@ public class LDTNItems {
 
     public static final DeferredItem<Item> GOLDEN_MOLTEN_LEAD_BUCKET = goldenBucket("molten_lead", Consts.MOLTEN_LEAD.loc());
     public static final DeferredItem<Item> GOLDEN_ECTOPLASM_BUCKET = goldenBucket("ectoplasm", Consts.ECTOPLASM.loc());
+
+    public static final DeferredItem<Item> ALPHACENE_SALAD = ITEMS.createItem("alphacene_salad", () ->
+            new ConsumableItem(new Item.Properties().food(Food.ALPHACENE_SALAD)));
 
     private static DeferredItem<Item> goldenBucket(String name, ResourceLocation fluidLoc) {
         boolean prereqs = Consts.CAVERNS_AND_CHASMS.loaded() && ModList.get().isLoaded(fluidLoc.getNamespace());
@@ -54,7 +61,8 @@ public class LDTNItems {
                 .predicate(LDTNItems::spawnPredicate)
                     .addItemsAfter(ofID(Consts.SPAWN_DATES.loc(), Consts.SPAWN.id()), DATE_CRATE)
                 .predicate(LDTNItems::speciesPredicate)
-                    .addItemsAfter(ofID(Consts.ALPHACENE_GRASS.loc()), ALPHACENE_PATH)
+                    .addItemsAfter(ofID(Consts.ALPHACENE_GRASS_BLOCK.loc()), ALPHACENE_PATH)
+                    .addItemsAfter(ofID(Consts.ALPHACENE_MUSHROOM_GROWTH.loc()), ALPHACENE_SALAD)
 
                 .predicate(LDTNItems::mowziesPredicate)
                         .addItemsAfter(ofID(Consts.RED_RAKED_SAND.loc(), Consts.ATMOSPHERIC.id()),
@@ -96,5 +104,10 @@ public class LDTNItems {
 
     public static Predicate<ItemStack> ofID(ResourceLocation location, String... modids) {
         return stack -> (BlockSubRegistryHelper.areModsLoaded(modids) && of(RegUtil.item(location)).test(stack));
+    }
+
+    public static class Food {
+        public static final FoodProperties ALPHACENE_SALAD = new FoodProperties.Builder().nutrition(6).saturationModifier(0.6F)
+                .effect(() -> new MobEffectInstance(MobEffects.REGENERATION, 100, 0), 1.0F).build();
     }
 }

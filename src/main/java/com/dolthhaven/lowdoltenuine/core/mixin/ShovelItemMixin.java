@@ -18,7 +18,7 @@ public class ShovelItemMixin {
     @WrapOperation(method = "getShovelPathingState", at = @At(value = "INVOKE", target = "Ljava/util/Map;get(Ljava/lang/Object;)Ljava/lang/Object;"))
     private static <K, V> V getMap(Map instance, Object block, Operation<V> original) {
         Optional<V> state = Optional.ofNullable(original.call(instance, block));
-        if (state.isEmpty() && RegUtil.blockId((Block) block).equals(Consts.ALPHACENE_GRASS.loc())) {
+        if (state.isEmpty() && RegUtil.blockId((Block) block).equals(Consts.ALPHACENE_GRASS_BLOCK.loc())) {
             return (V) LDTNBlocks.ALPHACENE_PATH.get().defaultBlockState();
         } return state.orElse(null);
     }

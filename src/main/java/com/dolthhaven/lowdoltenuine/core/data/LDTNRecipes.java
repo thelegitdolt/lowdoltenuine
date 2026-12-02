@@ -2,6 +2,7 @@ package com.dolthhaven.lowdoltenuine.core.data;
 
 import com.dolthhaven.lowdoltenuine.Lowdoltenuine;
 import com.dolthhaven.lowdoltenuine.core.registry.LDTNBlockFamilies;
+import com.dolthhaven.lowdoltenuine.core.registry.LDTNItems;
 import com.dolthhaven.lowdoltenuine.integration.DyeDepotIntegration;
 import com.dolthhaven.lowdoltenuine.utils.Consts;
 import com.dolthhaven.lowdoltenuine.utils.RegUtil;
@@ -54,6 +55,13 @@ public class LDTNRecipes extends BlueprintRecipeProvider {
                 .define('g', Blocks.GLOWSTONE)
                 .pattern(" h ").pattern("hgh").pattern(" h ")
                 .unlockedBy("has_heart_crystal", has(HCBlocks.HEART_CRYSTAL_SHARD.get())).save(output.withConditions(Consts.HEART_CRYSTALS.requiresLoaded()));
+
+        ShapelessRecipeBuilder.shapeless(RecipeCategory.FOOD, LDTNItems.ALPHACENE_SALAD)
+                .requires(Items.BOWL).requires(Consts.ALPHACENE_GRASS.item(), 2)
+                .requires(Consts.ALPHACENE_MUSHROOM.item()).requires(Consts.ALPHACENE_MOSS_BLOCK.item())
+                .unlockedBy("has_mushroom", has(Consts.ALPHACENE_MUSHROOM.item()))
+                .save(output.withConditions(Consts.SPECIES.requiresLoaded()));
+
 
         generateRecipes(output.withConditions(createCCLoaded), LDTNBlockFamilies.ZINC_BRICKS_FAMILY);
         stoneCutterForBlockFamily(output.withConditions(createCCLoaded), LDTNBlockFamilies.ZINC_BRICKS_FAMILY);

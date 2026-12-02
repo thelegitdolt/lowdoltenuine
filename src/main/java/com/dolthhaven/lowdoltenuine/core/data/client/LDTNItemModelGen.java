@@ -1,19 +1,18 @@
 package com.dolthhaven.lowdoltenuine.core.data.client;
 
 import com.dolthhaven.lowdoltenuine.Lowdoltenuine;
-import com.dolthhaven.lowdoltenuine.core.registry.LDTNBlocks;
-import com.dolthhaven.lowdoltenuine.core.registry.LDTNItems;
 import com.dolthhaven.lowdoltenuine.integration.DyeDepotIntegration;
 import com.dolthhaven.lowdoltenuine.utils.Consts;
 import com.dolthhaven.lowdoltenuine.utils.RegUtil;
-import com.rosemods.heart_crystals.common.item.HeartCrystalItem;
 import com.teamabnormals.blueprint.core.data.client.BlueprintItemModelProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
-import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.client.model.generators.ModelFile;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
+
+import static com.dolthhaven.lowdoltenuine.core.registry.LDTNItems.ALPHACENE_SALAD;
+import static com.dolthhaven.lowdoltenuine.core.registry.LDTNItems.HEART_GEODE;
 
 
 public class LDTNItemModelGen extends BlueprintItemModelProvider {
@@ -23,7 +22,8 @@ public class LDTNItemModelGen extends BlueprintItemModelProvider {
 
     @Override
     protected void registerModels() {
-        this.basicItemWithWeirdPath(LDTNItems.HEART_GEODE, Consts.HEART_CRYSTALS.rl("block/heart_crystal"));
+        this.basicItemWithWeirdPath(HEART_GEODE, Consts.HEART_CRYSTALS.rl("block/heart_crystal"));
+        this.generatedItem(ALPHACENE_SALAD);
         this.pipes();
     }
 

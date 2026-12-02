@@ -6,7 +6,6 @@ import com.dolthhaven.lowdoltenuine.integration.MowziesIntegration;
 import com.dolthhaven.lowdoltenuine.integration.QuarkIntegration;
 import com.dolthhaven.lowdoltenuine.utils.Consts;
 import com.dolthhaven.lowdoltenuine.utils.RegUtil;
-import com.ninni.species.registry.SpeciesBlocks;
 import com.teamabnormals.blueprint.common.block.BlueprintDirectionalBlock;
 import com.teamabnormals.blueprint.core.util.PropertyUtil;
 import com.teamabnormals.blueprint.core.util.registry.BlockSubRegistryHelper;
@@ -110,7 +109,7 @@ public class LDTNBlocks {
 
         public static final BlockBehaviour.Properties ZINC_PLATED_BRICKS = BlockBehaviour.Properties.of().mapColor(GLOW_LICHEN)
                 .strength(3.0f, 6.0f).sound(SoundType.METAL).requiresCorrectToolForDrops().instrument(NoteBlockInstrument.BASEDRUM);
-        public static final BlockBehaviour.Properties ALPHACENE_PATH = BlockBehaviour.Properties.ofFullCopy(RegUtil.blockOrSlop(Consts.ALPHACENE_GRASS.loc()))
+        public static final BlockBehaviour.Properties ALPHACENE_PATH = BlockBehaviour.Properties.ofFullCopy(RegUtil.blockOrSlop(Consts.ALPHACENE_GRASS_BLOCK.loc()))
                 .isViewBlocking(PropertyUtil::always).isSuffocating(PropertyUtil::always);
     }
 }

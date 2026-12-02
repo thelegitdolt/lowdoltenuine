@@ -1,7 +1,6 @@
 package com.dolthhaven.lowdoltenuine.utils;
 
 import com.dolthhaven.lowdoltenuine.core.data.DummyItemsRegistry;
-import com.dolthhaven.lowdoltenuine.core.data.tag.LDTNTags;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.network.chat.Component;
@@ -90,11 +89,17 @@ public class Consts {
     public static final ModResource RED_RAKED_SAND = MOWZIES_MOBS.resource("red_raked_sand");
 
     // species
-    public static final ModResource ALPHACENE_GRASS = SPECIES.resource("alphacene_grass_block");
+    public static final ModResource ALPHACENE_GRASS_BLOCK = SPECIES.resource("alphacene_grass_block");
+    public static final ModResource ALPHACENE_MOSS_BLOCK = SPECIES.registrableResource("alphacene_moss_block");
+    public static final ModResource ALPHACENE_GRASS = SPECIES.registrableResource("alphacene_grass");
+    public static final ModResource ALPHACENE_MUSHROOM = SPECIES.registrableResource("alphacene_mushroom");
+    public static final ModResource ALPHACENE_MUSHROOM_GROWTH = SPECIES.resource("alphacene_mushroom_growth");
     public static final ModResource SPECIES_ITEM_TAB = SPECIES.resource("species");
 
-
+    // spawn
     public static final ModResource SPAWN_ITEM_TAB = SPAWN.resource("item_group");
+
+    // atmospheric
     public static final ModResource ARID_SAND = ATMOSPHERIC.registrableResource("arid_sand");
     public static final ModResource RED_ARID_SAND = ATMOSPHERIC.registrableResource("red_arid_sand");
     public static final ModResource ARID_SPROUTS = ATMOSPHERIC.registrableResource("arid_sprouts");

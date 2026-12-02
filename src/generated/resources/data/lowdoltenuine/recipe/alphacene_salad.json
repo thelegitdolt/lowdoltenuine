@@ -1,0 +1,31 @@
+{
+  "neoforge:conditions": [
+    {
+      "type": "neoforge:mod_loaded",
+      "modid": "species"
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:bowl"
+    },
+    {
+      "item": "species:alphacene_grass"
+    },
+    {
+      "item": "species:alphacene_grass"
+    },
+    {
+      "item": "species:alphacene_mushroom"
+    },
+    {
+      "item": "species:alphacene_moss_block"
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "lowdoltenuine:alphacene_salad"
+  }
+}
