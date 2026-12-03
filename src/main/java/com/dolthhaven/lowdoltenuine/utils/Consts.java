@@ -164,16 +164,19 @@ public class Consts {
         }
 
         public boolean is(Entity entity) {
+            if (!exists()) return false;
             return RegUtil.entityId(entity.getType()).equals(loc());
         }
 
         public boolean is(ItemStack stack) {
+            if (!exists()) return false;
             Item item = item();
             if (item == null) return false;
             return stack.is(item);
         }
 
         public boolean is(BlockState state) {
+            if (!exists()) return false;
             Block block = block();
             if (block == null) return false;
             return state.is(block());

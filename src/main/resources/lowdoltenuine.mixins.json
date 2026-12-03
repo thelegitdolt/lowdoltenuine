@@ -5,7 +5,6 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "Debug",
-    "ShovelItemMixin",
     "cavernschasms.EquipableMixin",
     "cavernschasms.PackingContainerMixin",
     "cavernschasms.RewindCCEventsMixin",

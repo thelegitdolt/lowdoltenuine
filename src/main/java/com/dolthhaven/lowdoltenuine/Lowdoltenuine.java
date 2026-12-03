@@ -51,6 +51,8 @@ public class Lowdoltenuine {
         bus.addListener(this::clientSetup);
 
         modContainer.registerConfig(ModConfig.Type.COMMON, LDTNConfig.COMMON_SPEC);
+        modContainer.registerConfig(ModConfig.Type.CLIENT, LDTNConfig.CLIENT_SPEC);
+
         LDTNTrackedData.registerTrackedData();
     }
 

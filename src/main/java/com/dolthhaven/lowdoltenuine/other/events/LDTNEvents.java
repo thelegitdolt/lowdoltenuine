@@ -3,6 +3,7 @@ package com.dolthhaven.lowdoltenuine.other.events;
 import com.dolthhaven.lowdoltenuine.Lowdoltenuine;
 import com.dolthhaven.lowdoltenuine.core.datapacks.criteriatriggers.ThunderdomeTrigger;
 import com.dolthhaven.lowdoltenuine.core.registry.LDTNAdvancementTriggers;
+import com.dolthhaven.lowdoltenuine.core.registry.LDTNBlocks;
 import com.dolthhaven.lowdoltenuine.utils.Consts;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerPlayer;
@@ -16,12 +17,21 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.common.ItemAbilities;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
+import net.neoforged.neoforge.event.level.BlockEvent;
 
 import java.util.List;
 
 @EventBusSubscriber(modid = Lowdoltenuine.MOD_ID)
 public class LDTNEvents {
+    @SubscribeEvent
+    public static void alphacenePathEvent(BlockEvent.BlockToolModificationEvent event) {
+        if (Consts.ALPHACENE_GRASS_BLOCK.is(event.getState()) && event.getItemAbility() == ItemAbilities.SHOVEL_FLATTEN) {
+            event.setFinalState(LDTNBlocks.ALPHACENE_PATH.get().defaultBlockState());
+        }
+    }
+
     @SubscribeEvent
     public static void THUNDERDOME(LivingDeathEvent event) {
         if (!Consts.CAVERNS_AND_CHASMS.loaded()) return;

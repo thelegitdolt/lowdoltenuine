@@ -104,12 +104,30 @@ public class LDTNConfig {
         }
     }
 
+    public static class Client {
+        public final ModConfigSpec.ConfigValue<Boolean> hidePotions;
+
+
+        Client(ModConfigSpec.Builder builder) {
+            builder.push("emi");
+            hidePotions = builder.comment("If some potions should be hidden from EMI.").define("Hide Potions", true);
+            builder.pop();
+        }
+    }
+
     public static final ModConfigSpec COMMON_SPEC;
     public static final Common COMMON;
+
+    public static final ModConfigSpec CLIENT_SPEC;
+    public static final Client CLIENT;
 
     static {
         final Pair<Common, ModConfigSpec> specPair = new ModConfigSpec.Builder().configure(LDTNConfig.Common::new);
         COMMON_SPEC = specPair.getRight();
         COMMON = specPair.getLeft();
+
+        Pair<Client, ModConfigSpec> clientSpecPair = new ModConfigSpec.Builder().configure(Client::new);
+        CLIENT_SPEC = clientSpecPair.getRight();
+        CLIENT = clientSpecPair.getLeft();
     }
 }
