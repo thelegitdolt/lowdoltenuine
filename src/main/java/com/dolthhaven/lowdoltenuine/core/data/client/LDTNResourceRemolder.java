@@ -38,7 +38,7 @@ public class LDTNResourceRemolder extends RemolderProvider {
     private void crossbow(Consts.ModResource resource) {
         this.entry("crossbow/" + resource.loc().getPath())
                 .path(new NamesResourceSelector(Consts.MINECRAFT.rl("models/item/crossbow")))
-                .remolder(RemolderTypes.add(DynamicReference.target("override[]"),
+                .remolder(RemolderTypes.add(DynamicReference.target("overrides[]"),
                         DynamicReference.value(Overrider.forCrossbow(resource), Overrider.CODEC)));
     }
 

@@ -2,7 +2,7 @@
   "molding": "json",
   "remolder": {
     "type": "add",
-    "target": "override[]",
+    "target": "overrides[]",
     "value": {
       "model": "lowdoltenuine:item/crossbow/phasmo_arrow",
       "predicate": {
