@@ -1,5 +1,6 @@
 package com.dolthhaven.lowdoltenuine.other;
 
+import com.dolthhaven.lowdoltenuine.DMHCustomCrossbows;
 import com.dolthhaven.lowdoltenuine.core.registry.LDTNItems;
 import com.dolthhaven.lowdoltenuine.integration.CavernsChasmsIntegration;
 import com.dolthhaven.lowdoltenuine.utils.Consts;
@@ -13,6 +14,7 @@ public class LDTNClientSetup {
     public static void clientCompat() {
         registerPipeRender();
         registerItemProperties();
+        DMHCustomCrossbows.customCrossbows();
     }
 
     private static void registerItemProperties() {

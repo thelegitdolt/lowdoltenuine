@@ -1,0 +1,15 @@
+{
+  "molding": "json",
+  "remolder": {
+    "type": "add",
+    "target": "override[]",
+    "value": {
+      "model": "lowdoltenuine:item/crossbow/large_arrow",
+      "predicate": {
+        "charged": 1.0,
+        "lowdoltenuine:large_arrow": 1.0
+      }
+    }
+  },
+  "selector": "minecraft:models/item/crossbow"
+}

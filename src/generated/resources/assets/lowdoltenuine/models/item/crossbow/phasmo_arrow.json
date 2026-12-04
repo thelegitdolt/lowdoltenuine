@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/crossbow",
+  "textures": {
+    "layer0": "lowdoltenuine:item/crossbow/crossbow_phasmo_arrow"
+  }
+}

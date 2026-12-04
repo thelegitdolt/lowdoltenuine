@@ -38,6 +38,8 @@ public class Consts {
 
 
     public static final ModResource MUSIC_DISC_FUSION = ALEXS_CAVES.registrableResource("music_disc_fusion");
+    public static final ModResource SEEKING_ARROW = CAVERNS_AND_CHASMS.resource("seeking_arrow");
+    public static final ModResource BURROWING_ARROW = CAVERNS_AND_CHASMS.resource("burrowing_arrow");
     public static final ModResource NUCLEEPER = ALEXS_CAVES.resource("nucleeper");
     public static final ModResource TREMORZILLA = ALEXS_CAVES.resource("tremorzilla");
     public static final ModResource TREMORZILLA_BEAM = ALEXS_CAVES.resource("tremorzilla_beam");
@@ -60,10 +62,12 @@ public class Consts {
 
     public static final ModResource MONSTER_YAM = DUNGEONS_DELIGHT.resource("monster_yam");
     public static final ModResource STURDY_STONE = QUARK.resource("sturdy_stone");
+    public static final ModResource TORCH_ARROW = QUARK.resource("torch_arrow");
 
     public static final ModResource ECTOPLASM = JNE.resource("ectoplasm");
     public static final ModResource ECTOPLASM_BUCKET = JNE.resource("ectoplasm_bucket");
     public static final ModResource BONE_PIKE = JNE.resource("bone_pike");
+    public static final ModResource PHASMO_ARROW = JNE.resource("phasmo_arrow");
 
     //oregainzed
     public static final ModResource SPEEDOMETER = OREGANIZED.registrableResource("speedometer");
@@ -74,6 +78,9 @@ public class Consts {
     public static final ModResource GOLDEN_LAVA_BUCKET = CAVERNS_AND_CHASMS.resource("golden_lava_bucket");
     public static final ModResource MIME = CAVERNS_AND_CHASMS.resource("mime");
     public static final ModResource MIME_HEAD = CAVERNS_AND_CHASMS.registrableResource("mime_head");
+    public static final ModResource LARGE_ARROW = CAVERNS_AND_CHASMS.resource("large_arrow");
+    public static final ModResource BLUNT_ARROW = CAVERNS_AND_CHASMS.resource("blunt_arrow");
+    public static final ModResource RICOCHET_ARROW = CAVERNS_AND_CHASMS.resource("ricochet_arrow");
 
     public static final ModResource SPAWN_DATES = SPAWN.registrableResource("dates");
 

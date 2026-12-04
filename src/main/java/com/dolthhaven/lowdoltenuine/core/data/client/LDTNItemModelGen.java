@@ -1,5 +1,6 @@
 package com.dolthhaven.lowdoltenuine.core.data.client;
 
+import com.dolthhaven.lowdoltenuine.DMHCustomCrossbows;
 import com.dolthhaven.lowdoltenuine.Lowdoltenuine;
 import com.dolthhaven.lowdoltenuine.integration.DyeDepotIntegration;
 import com.dolthhaven.lowdoltenuine.utils.Consts;
@@ -25,10 +26,23 @@ public class LDTNItemModelGen extends BlueprintItemModelProvider {
         this.basicItemWithWeirdPath(HEART_GEODE, Consts.HEART_CRYSTALS.rl("block/heart_crystal"));
         this.generatedItem(ALPHACENE_SALAD);
         this.pipes();
+
+        crossbow(Consts.LARGE_ARROW);
+        crossbow(Consts.BLUNT_ARROW);
+        crossbow(Consts.RICOCHET_ARROW);
+        crossbow(Consts.SEEKING_ARROW);
+        crossbow(Consts.PHASMO_ARROW);
+        crossbow(Consts.SEEKING_ARROW);
+        crossbow(Consts.TORCH_ARROW);
     }
 
     private void basicItemWithWeirdPath(ItemLike itemLike, ResourceLocation location) {
         this.getBuilder(id(itemLike.asItem()).toString()).parent(new ModelFile.UncheckedModelFile("item/generated")).texture("layer0", location);
+    }
+
+    private void crossbow(Consts.ModResource resource) {
+        this.getBuilder(DMHCustomCrossbows.modelPath(resource).getPath()).parent(new ModelFile.UncheckedModelFile("item/crossbow"))
+                .texture("layer0", Lowdoltenuine.rl("item/crossbow/crossbow_" + resource.loc().getPath()));
     }
 
     private ResourceLocation id(Item item) {

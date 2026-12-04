@@ -5,6 +5,7 @@ import com.dolthhaven.lowdoltenuine.core.data.LDTNLootTables;
 import com.dolthhaven.lowdoltenuine.core.data.LDTNRecipes;
 import com.dolthhaven.lowdoltenuine.core.data.client.LDTNBlockStateModel;
 import com.dolthhaven.lowdoltenuine.core.data.client.LDTNItemModelGen;
+import com.dolthhaven.lowdoltenuine.core.data.client.LDTNResourceRemolder;
 import com.dolthhaven.lowdoltenuine.core.data.tag.*;
 import com.dolthhaven.lowdoltenuine.core.registry.LDTNAdvancementTriggers;
 import com.dolthhaven.lowdoltenuine.core.registry.LDTNBlocks;
@@ -97,6 +98,7 @@ public class Lowdoltenuine {
         boolean includeClient = event.includeClient();
         dataGen.addProvider(includeClient, new LDTNBlockStateModel(event));
         dataGen.addProvider(includeClient, new LDTNItemModelGen(event));
+        dataGen.addProvider(includeClient, new LDTNResourceRemolder(event));
         NeoForgeMod.enableMilkFluid();
     }
     
