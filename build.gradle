@@ -100,10 +100,6 @@ dependencies {
     implementation "maven.modrinth:mowzies-mobs:${project.mowzie}"
     implementation "maven.modrinth:oreganized:${project.oreganized}"
     implementation "maven.modrinth:species:${project.species}"
-//    implementation "maven.modrinth:upgrade-aquatic:${project.upgradeaqu}"
-
-//    implementation "maven.modrinth:opposing-force:${project.oppforce}"
-//    implementation "maven.modrinth:sinew:${project.sinew}"
     implementation "maven.modrinth:jadens-nether-expansion:${project.jne}"
     implementation "maven.modrinth:elysium-api:${project.elysium}"
     implementation "maven.modrinth:lodestonelib:${project.lodestone}"

@@ -20,6 +20,7 @@ import com.mojang.logging.LogUtils;
 import com.teamabnormals.blueprint.core.util.registry.RegistryHelper;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.RegistrySetBuilder;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.ModContainer;
@@ -30,7 +31,9 @@ import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.common.data.DatapackBuiltinEntriesProvider;
+import net.neoforged.neoforge.common.world.BiomeModifiers;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
+import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import org.slf4j.Logger;
 
 import java.util.Set;
@@ -64,6 +67,10 @@ public class Lowdoltenuine {
         LDTNAdvancementTriggers.TRIGGERS.register(bus);
     }
 
+    public static Component translatable(String s) {
+        return Component.translatable(s.formatted(MOD_ID));
+    }
+
     private void commonSetup(FMLCommonSetupEvent event) {
         event.enqueueWork(LDTNCommonSetup::registerData);
     }
@@ -86,6 +93,7 @@ public class Lowdoltenuine {
 
         dataGen.addProvider(includeServer, datapackProvider);
         LDTNBlockTags taggies = new LDTNBlockTags(event);
+
         dataGen.addProvider(includeServer, taggies);
         dataGen.addProvider(includeServer, new LDTNItemTags(event, taggies));
         dataGen.addProvider(includeServer, new LDTNDamageTypeTags(event));

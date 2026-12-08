@@ -96,6 +96,12 @@ description='''
     side="BOTH"
 
 [[dependencies.${mod_id}]]
+    modId="blasted_barrens"
+    type="optional"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.${mod_id}]]
     modId="atmospheric"
     type="optional"
     versionRange="[7.0.0,)"
