@@ -69,7 +69,7 @@ public class LDTNAdvancements implements AdvancementProvider.AdvancementGenerato
                 .addCriterion("apply_quotient_topology", RewindDistanceTrigger.TriggerInstance.withDistance(1500))
                 .save(consumer, nether("rewind_great_distances"));
 
-        WHAT_A_HULLABALOO.goal(Consts.NEAPOLITAN.rl("husbandry/chimpanzee_attack"), Consts.BANANARROW::item)
+        WHAT_A_HULLABALOO.goal(Consts.NEAPOLITAN.rl("adventure/chimpanzee_attack"), Consts.BANANARROW::item)
                 .addCriterion("hully_bloo", WatchMobDieTrigger.TriggerInstance.withType(Consts.CHIMPANZEE.loc(), EntityType.RAVAGER))
                 .save(consumer, husbandry("what_a_hullabaloo"));
         PVZ.goal(Consts.MOWZIES_MOBS.rl("kill_foliaath"), () -> Items.FLOWER_POT)

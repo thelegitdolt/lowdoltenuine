@@ -1,5 +1,5 @@
 {
-  "parent": "neapolitan:husbandry/chimpanzee_attack",
+  "parent": "neapolitan:adventure/chimpanzee_attack",
   "criteria": {
     "hully_bloo": {
       "conditions": {
