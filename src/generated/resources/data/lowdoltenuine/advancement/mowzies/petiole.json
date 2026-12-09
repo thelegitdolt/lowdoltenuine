@@ -1,0 +1,40 @@
+{
+  "parent": "mowziesmobs:kill_frostmaw",
+  "criteria": {
+    "petiole": {
+      "conditions": {
+        "entity": [
+          {
+            "condition": "minecraft:entity_properties",
+            "entity": "this",
+            "predicate": {
+              "type": "mowziesmobs:frostmaw"
+            }
+          },
+          {
+            "condition": "mowziesmobs:has_crystal"
+          }
+        ]
+      },
+      "trigger": "minecraft:player_killed_entity"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancements.lowdoltenuine.mowzies.petiole.description"
+    },
+    "icon": {
+      "count": 1,
+      "id": "mowziesmobs:music_disc_petiole"
+    },
+    "title": {
+      "translate": "advancements.lowdoltenuine.mowzies.petiole.title"
+    }
+  },
+  "requirements": [
+    [
+      "petiole"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

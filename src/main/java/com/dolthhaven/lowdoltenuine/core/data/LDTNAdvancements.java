@@ -1,5 +1,8 @@
 package com.dolthhaven.lowdoltenuine.core.data;
 
+import com.bobmowzie.mowziesmobs.server.entity.EntityHandler;
+import com.bobmowzie.mowziesmobs.server.item.ItemHandler;
+import com.bobmowzie.mowziesmobs.server.loot.LootConditionFrostmawHasCrystal;
 import com.dolthhaven.lowdoltenuine.Lowdoltenuine;
 import com.dolthhaven.lowdoltenuine.core.data.tag.LDTNTags;
 import com.dolthhaven.lowdoltenuine.core.datapacks.criteriatriggers.RewindDistanceTrigger;
@@ -24,10 +27,8 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.storage.loot.LootContext;
-import net.minecraft.world.level.storage.loot.predicates.AnyOfCondition;
-import net.minecraft.world.level.storage.loot.predicates.DamageSourceCondition;
-import net.minecraft.world.level.storage.loot.predicates.LootItemCondition;
-import net.minecraft.world.level.storage.loot.predicates.LootItemEntityPropertyCondition;
+import net.minecraft.world.level.storage.loot.predicates.*;
+import net.neoforged.neoforge.common.conditions.AndCondition;
 import net.neoforged.neoforge.common.data.AdvancementProvider;
 import net.neoforged.neoforge.common.data.ExistingFileHelper;
 import net.neoforged.neoforge.data.event.GatherDataEvent;
@@ -51,6 +52,7 @@ public class LDTNAdvancements implements AdvancementProvider.AdvancementGenerato
     public static final AdvancementKey THUNDERDOME = new AdvancementKey("adventure", "thunderdome");
     public static final AdvancementKey SLAY_BEWEAGER_WITH_SILVER = new AdvancementKey("other", "slay_bewereager_with_silver");
     public static final AdvancementKey KILL_STICKBUG_WITH_LIGHTNING = new AdvancementKey("adventure", "kill_stickbug_with_lightning");
+    public static final AdvancementKey PETIOLE = new AdvancementKey("mowzies", "petiole");
     public static final AdvancementKey SPEED_DEMON = new AdvancementKey("adventure", "speed_demon");
     public static final AdvancementKey EVAPORATE_NUCLEEPER = new AdvancementKey("adventure", "evaporate_nucleeper");
     public static final AdvancementKey NETHER_THRASHER = new AdvancementKey("nether", "nether_thrasher");
@@ -105,6 +107,10 @@ public class LDTNAdvancements implements AdvancementProvider.AdvancementGenerato
                 .addCriterion("thrasher_in_nether_whatit_boutta_do", CriteriaTriggers.PLAYER_HURT_ENTITY.createCriterion(new PlayerHurtEntityTrigger.TriggerInstance(Optional.empty(), Optional.empty(),
                         pred(new EntityIDCondition(Consts.GREAT_THRASHER.loc()), entityHasCond(EntityPredicate.Builder.entity().located(LocationPredicate.Builder.inDimension(Level.NETHER)))))))
                 .save(consumer, nether("nether_thrasher"));
+        PETIOLE.goal(Consts.MOWZIES_MOBS.rl("kill_frostmaw"), ItemHandler.PETIOLE_MUSIC_DISC.get())
+                .addCriterion("petiole", CriteriaTriggers.PLAYER_KILLED_ENTITY.createCriterion(new KilledTrigger.TriggerInstance(Optional.empty(),
+                    pred(entityHasCond(reqType(begin(), EntityHandler.FROSTMAW.get())), new LootConditionFrostmawHasCrystal()),
+        Optional.empty()))).save(consumer, PETIOLE.str());
     }
 
     private static String adventure(String name) {
@@ -125,6 +131,14 @@ public class LDTNAdvancements implements AdvancementProvider.AdvancementGenerato
 
     private static LootItemCondition entityHasCond(EntityPredicate.Builder predicate) {
         return LootItemEntityPropertyCondition.hasProperties(LootContext.EntityTarget.THIS, predicate).build();
+    }
+
+    private static EntityPredicate.Builder begin() {
+        return EntityPredicate.Builder.entity();
+    }
+
+    private static EntityPredicate.Builder reqType(EntityPredicate.Builder predicate, EntityType<?> entity) {
+        return predicate.entityType(EntityTypePredicate.of(entity));
     }
 
     private static Advancement.Builder createAdvancement(String name, String category, ResourceLocation parent, Supplier<Item> icon, AdvancementType frame, boolean showToast, boolean announceToChat, boolean hidden, int xpLevel) {

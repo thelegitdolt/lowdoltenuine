@@ -37,14 +37,14 @@
   },
   "display": {
     "description": {
-      "translate": "advancements.lowdoltenuine.other.evaporate_nucleeper.description"
+      "translate": "advancements.lowdoltenuine.adventure.evaporate_nucleeper.description"
     },
     "icon": {
       "count": 1,
       "id": "alexscaves:music_disc_fusion"
     },
     "title": {
-      "translate": "advancements.lowdoltenuine.other.evaporate_nucleeper.title"
+      "translate": "advancements.lowdoltenuine.adventure.evaporate_nucleeper.title"
     }
   },
   "requirements": [
