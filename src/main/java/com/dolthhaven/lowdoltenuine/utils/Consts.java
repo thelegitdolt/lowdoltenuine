@@ -38,8 +38,8 @@ public class Consts {
 
 
     public static final ModResource MUSIC_DISC_FUSION = ALEXS_CAVES.registrableResource("music_disc_fusion");
-    public static final ModResource SEEKING_ARROW = CAVERNS_AND_CHASMS.resource("seeking_arrow");
-    public static final ModResource BURROWING_ARROW = CAVERNS_AND_CHASMS.resource("burrowing_arrow");
+    public static final ModResource SEEKING_ARROW = ALEXS_CAVES.resource("seeking_arrow");
+    public static final ModResource BURROWING_ARROW = ALEXS_CAVES.resource("burrowing_arrow");
     public static final ModResource NUCLEEPER = ALEXS_CAVES.resource("nucleeper");
     public static final ModResource TREMORZILLA = ALEXS_CAVES.resource("tremorzilla");
     public static final ModResource TREMORZILLA_BEAM = ALEXS_CAVES.resource("tremorzilla_beam");

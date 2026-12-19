@@ -1,5 +1,6 @@
 package com.dolthhaven.lowdoltenuine.other.events;
 
+import com.dolthhaven.lowdoltenuine.EmiCommand;
 import com.dolthhaven.lowdoltenuine.Lowdoltenuine;
 import com.dolthhaven.lowdoltenuine.core.datapacks.criteriatriggers.ThunderdomeTrigger;
 import com.dolthhaven.lowdoltenuine.core.registry.LDTNAdvancementTriggers;
@@ -18,6 +19,7 @@ import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.common.ItemAbilities;
+import net.neoforged.neoforge.event.RegisterCommandsEvent;
 import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
 import net.neoforged.neoforge.event.level.BlockEvent;
 
@@ -55,6 +57,11 @@ public class LDTNEvents {
                 ThunderdomeTrigger.ThunderdomeUtil.reset(player);
             }
         }
+    }
+
+    @SubscribeEvent
+    public static void onCommandsRegister(RegisterCommandsEvent event) {
+        EmiCommand.register(event.getDispatcher());
     }
 
     @SubscribeEvent
