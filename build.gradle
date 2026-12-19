@@ -4,6 +4,32 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.148'
     id 'idea'
     id 'org.jetbrains.kotlin.jvm'
+    id "me.modmuss50.mod-publish-plugin" version "2.2.1"
+}
+
+publishMods {
+    file = jar.archiveFile
+    changelog = providers.fileContents(layout.projectDirectory.file("changelogs.md")).asText
+    type = STABLE
+    modLoaders.add("neoforge")
+    version = mod_version
+    displayName = "${mod_name} ${minecraft_version} - ${mod_version}"
+    curseforge {
+        projectId = "1762762"
+        accessToken = providers.gradleProperty("CURSEFORGE_TOKEN")
+        minecraftVersions.add(minecraft_version)
+        client = true
+        server = true
+        requires("blueprint")
+        optional("oreganized", "jadens-nether-expansion", "alexs-caves-neo", "mowzies-mobs", "spawn-mod", "species", "woodworks", "atmospheric", "caverns-and-chasms", "create", "dungeons-delight", "neapolitan", "upgrade-aquatic")
+    }
+    modrinth {
+        projectId = "DBHw9ZhX"
+        accessToken = providers.gradleProperty("MODRINTH_TOKEN")
+        minecraftVersions.add(minecraft_version)
+        requires("blueprint")
+        optional("oreganized", "jadens-nether-expansion", "mowzies-mobs", "spawn-mod", "species", "woodworks", "atmospheric", "caverns-and-chasms", "create", "dungeons_delight", "neapolitan", "upgrade-aquatic")
+    }
 }
 
 tasks.named('wrapper', Wrapper).configure {
