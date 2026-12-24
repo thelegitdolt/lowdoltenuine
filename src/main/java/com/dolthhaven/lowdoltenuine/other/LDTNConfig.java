@@ -25,6 +25,8 @@ public class LDTNConfig {
         // opposing forces
         public final ModConfigSpec.ConfigValue<Boolean> opposeForceSawBladeChopTree;
 
+        // C&C
+        public final ModConfigSpec.ConfigValue<Boolean> toolboxesPermissable;
 
 //        public final ModConfigSpec.ConfigValue<Boolean> doltChargedCreeperTweaks;
 //        public final ModConfigSpec.ConfigValue<Boolean> sporeRocketSummonSporeCloud;
@@ -38,6 +40,12 @@ public class LDTNConfig {
             modpackStackSize = builder.comment("What items stack to by default in your modpack. Should be 64 unless you've changed it with a mod like Bigger Stacks.")
                     .comment("For crankbows and packing container tweaks.")
                     .define("Default Stack Size", 64);
+
+            builder.push("John Caverns Chasms");
+            builder.push("Toolboxites");
+            toolboxesPermissable = builder.comment("If toolboxes should in addition allow any item with max stack size 1 to be placed inside thems").define("More Permissive Tool Box", true);
+            builder.pop();
+            builder.pop();
 
 
             builder.push("Mowzies Mobs");

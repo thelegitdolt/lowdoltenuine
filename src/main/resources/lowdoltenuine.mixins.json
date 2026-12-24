@@ -9,6 +9,7 @@
     "cavernschasms.PackingContainerMixin",
     "cavernschasms.RewindCCEventsMixin",
     "cavernschasms.TetherPotionMixin",
+    "cavernschasms.ToolboxMixin",
     "emi.backpackscreenfillingfeature.EmiRecipeFillerMixin",
     "emi.backpackscreenfillingfeature.FillRecipeC2SPacketMixin",
     "heartcrystals.HeartCrystalBlockMixin",
