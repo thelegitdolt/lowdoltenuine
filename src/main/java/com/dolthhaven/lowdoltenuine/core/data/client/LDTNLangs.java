@@ -24,19 +24,19 @@ public class LDTNLangs extends LanguageProvider {
 
     @Override
     protected void addTranslations() {
-        this.advancement(PETIOLE, "The Player's Burden", "Steal the crystal from a Frostmaw and kill it for good measure");
-        this.advancement(USE_HEART_CRYSTAL_AT_HALF_HEART, "Use a heart crystal to save yourself from very low health", "Heart of Glass");
-        this.advancement(WHAT_A_HULLABALOO, "Direct some Chimpanzees to kill a Ravager", "What a Hullabaloo");
-        this.advancement(PVZ, "Have a Foliaath eat a zombie at the build limit", "Graze the Roof");
-        this.advancement(REWIND_GREAT_DISTANCES, "Travel at least 1500 blocks with the power of a Rewind Potion", "Applied Quotient Topology");
-        this.advancement(KILL_STICKBUG_WITH_LIGHTNING, "Become so bored that you have no choice but to kill a stickbug with lightning", "It's dead! DEAD!!!!!");
-        this.advancement(KILL_CHARGED_CREEPER_WITH_QUAKE, "Have a Quake kill a Charged Creeper", "The Heavens and the Earth");
-        this.advancement(EVAPORATE_NUCLEEPER, "Evaporate a Nucleeper with a beam of pure radioactivity", "Nuclear Fusion Redux");
+        this.advancement(PETIOLE, "Steal the crystal from a Frostmaw and kill it for good measure", "The Player's Burden");
+        this.advancement(USE_HEART_CRYSTAL_AT_HALF_HEART, "Heart of Glass", "Use a heart crystal to save yourself from very low health");
+        this.advancement(WHAT_A_HULLABALOO, "What a Hullabaloo", "Direct some Chimpanzees to kill a Ravager");
+        this.advancement(PVZ, "Graze the Roof", "Have a Foliaath eat a zombie at the build limit");
+        this.advancement(REWIND_GREAT_DISTANCES, "Applied Quotient Topology", "Travel at least 1500 blocks with the power of a Rewind Potion");
+        this.advancement(KILL_STICKBUG_WITH_LIGHTNING, "It's dead! DEAD!!!!!", "Become so bored that you have no choice but to kill a stickbug with lightning");
+        this.advancement(KILL_CHARGED_CREEPER_WITH_QUAKE, "The Heavens and the Earth", "Have a Quake kill a Charged Creeper");
+        this.advancement(EVAPORATE_NUCLEEPER, "Nuclear Fusion Redux", "Evaporate a Nucleeper with a beam of pure radioactivity");
 
-        this.advancement(NETHER_THRASHER, "Bring a Great Thrasher to the Nether, then punch it. Just to make their day worse.", "Fish Out of Water");
-        this.advancement(SPEED_DEMON, "Achieve 30 meters per second on a speedometer", "Speed Demon");
-        this.advancement(SLAY_BEWEAGER_WITH_SILVER, "Slay a Bewereager using a crankbow and silver arrows", "Big Game Hunter");
-        this.advancement(THUNDERDOME, "Kill 3 mimes back to back after they've copied your armor", "Thunderdome");
+        this.advancement(NETHER_THRASHER, "Fish Out of Water", "Bring a Great Thrasher to the Nether, then punch it. Just to make their day worse.");
+        this.advancement(SPEED_DEMON, "Speed Demon", "Achieve 30 meters per second on a speedometer");
+        this.advancement(SLAY_BEWEAGER_WITH_SILVER, "Big Game Hunter", "Slay a Bewereager using a crankbow and silver arrows");
+        this.advancement(THUNDERDOME, "Thunderdome", "Kill 3 mimes back to back after they've copied your armor");
 
 
         this.add("tooltip.lowdoltenuine.item.whenUsed", "When Used: ");
