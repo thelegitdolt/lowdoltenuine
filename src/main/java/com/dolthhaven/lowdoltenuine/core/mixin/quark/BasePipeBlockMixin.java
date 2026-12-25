@@ -11,6 +11,7 @@ import net.minecraft.tags.ItemTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -29,7 +30,6 @@ import org.violetmoon.quark.addons.oddities.block.be.PipeBlockEntity;
 import org.violetmoon.quark.addons.oddities.block.pipe.BasePipeBlock;
 import org.violetmoon.quark.addons.oddities.module.PipesModule;
 import org.violetmoon.zeta.util.MiscUtil;
-import vectorwing.farmersdelight.common.utility.ItemUtils;
 
 @Pseudo
 @Mixin(BasePipeBlock.class)
@@ -49,7 +49,7 @@ public abstract class BasePipeBlockMixin {
                 BlockState newState = getTargetState(level, pos);
 
                 Direction direction = player.getDirection().getOpposite();
-                ItemUtils.spawnItemEntity(level, new ItemStack(glass), (double)pos.getX() + (double)0.5F, (double)pos.getY() + 0.3, (double)pos.getZ() + (double)0.5F, (double)direction.getStepX() * 0.15, 0.05, (double)direction.getStepZ() * 0.15);
+                spawnItemEntity(level, new ItemStack(glass), (double)pos.getX() + (double)0.5F, (double)pos.getY() + 0.3, (double)pos.getZ() + (double)0.5F, (double)direction.getStepX() * 0.15, 0.05, (double)direction.getStepZ() * 0.15);
 
                 level.setBlock(pos, newState, 3);
                 level.updateNeighborsAt(pos, PipesModule.encasedPipe);
@@ -69,6 +69,14 @@ public abstract class BasePipeBlockMixin {
         }
 
         return newState;
+    }
+
+    // stolen from vector wing ItemUtils. Thanks Vector Wing
+    @Unique
+    private static void spawnItemEntity(Level level, ItemStack stack, double x, double y, double z, double xMotion, double yMotion, double zMotion) {
+        ItemEntity entity = new ItemEntity(level, x, y, z, stack);
+        entity.setDeltaMovement(xMotion, yMotion, zMotion);
+        level.addFreshEntity(entity);
     }
 
 }

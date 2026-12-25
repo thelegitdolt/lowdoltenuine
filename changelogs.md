@@ -1,3 +1,1 @@
-- Fixed Seeking Arrows copy + paste being broken
-- Fix chimpanzee advancement accidentally starting its own tab
-- Adds `/emipaste`; puts everything in your emi index on your clipboard
+- Fix crash with pipes when quark is present but Farmer's Delight is not present
